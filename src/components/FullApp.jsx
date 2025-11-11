@@ -47,7 +47,7 @@ const FullApp = () => {
   }, [taskList]);
 
   return (
-    <section className="flex flex-col justify-self-center rounded-lg bg-gray-400 p-6 mt-2 shadow-md w-[40%] h-[70vh]">
+    <section className="flex flex-col justify-self-center rounded-lg bg-linear-to-r from-blue-400 to-purple-500 p-6 mt-2 shadow-md w-[40%] h-[70vh]">
       {/* Title Section */}
       <div className="mb-4 items-center text-center ">
         <h1 className="text-xl font-bold text-purple-500">TO-DO LIST</h1>
