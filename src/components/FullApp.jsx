@@ -1,9 +1,10 @@
 import React from "react";
 import { useRef, useState, useEffect } from "react";
 import TodoItems from "./TodoItems";
+
 const FullApp = () => {
-  // initializing ref and states
   const taskRef = useRef();
+
   const [taskList, setTaskList] = useState(
     localStorage.getItem("todoslist")
       ? JSON.parse(localStorage.getItem("todoslist"))
@@ -13,9 +14,7 @@ const FullApp = () => {
   const addTask = (e) => {
     e.preventDefault();
     const task = taskRef.current.value.trim();
-    if (task === "") {
-      return null;
-    }
+    if (task === "") return;
 
     const newTodo = {
       id: Date.now(),
@@ -32,14 +31,11 @@ const FullApp = () => {
   };
 
   const toggleTodo = (id) => {
-    setTaskList((prevTodos) => {
-      return prevTodos.map((todos) => {
-        if (todos.id === id) {
-          return { ...todos, isCompleted: !todos.isCompleted };
-        }
-        return todos;
-      });
-    });
+    setTaskList((prevTodos) =>
+      prevTodos.map((todo) =>
+        todo.id === id ? { ...todo, isCompleted: !todo.isCompleted } : todo
+      )
+    );
   };
 
   useEffect(() => {
@@ -47,42 +43,58 @@ const FullApp = () => {
   }, [taskList]);
 
   return (
-    <section className="flex flex-col justify-self-center rounded-lg bg-linear-to-r from-blue-400 to-purple-500 p-6 mt-2 shadow-md w-[40%] h-[70vh]">
-      {/* Title Section */}
-      <div className="mb-4 items-center text-center ">
-        <h1 className="text-xl font-bold text-purple-500">TO-DO LIST</h1>
+    <section
+      className="flex flex-col justify-start mx-auto mt-10 bg-gradient-to-br
+       from-purple-500 via-blue-500 to-indigo-600 p-6 rounded-2xl shadow-xl
+       w-[90%] sm:w-[60%] lg:w-[35%] h-[80vh]"
+    >
+      {/* Title */}
+      <div className="mb-6 text-center">
+        <h1 className="text-3xl font-extrabold text-white drop-shadow-lg">
+          TO-DO LIST
+        </h1>
       </div>
-      {/* Input Section */}
-      <div className="mt-2 ">
-        <form className="flex justify-center" onSubmit={addTask}>
-          <input
-            ref={taskRef}
-            id="taskinp"
-            className="p-2 border-2 border-black rounded-full focus:outline-0 focus:border-purple-500"
-            type="text"
-            placeholder="Enter a Task"
-          />
-          <button
-            type="submit"
-            className="w-auto hover:bg-purple-400 cursor-pointer p-2 rounded-md"
-          >
-            Add+
-          </button>
-        </form>
+
+      {/* Input Box */}
+      <form
+        className="flex justify-center gap-2 mb-5"
+        onSubmit={addTask}
+      >
+        <input
+          ref={taskRef}
+          className="p-2 px-4 w-full rounded-full bg-white/30 backdrop-blur-md border border-white/40 
+          placeholder-white text-white focus:outline-none focus:border-white"
+          type="text"
+          placeholder="Enter a task..."
+        />
+        <button
+          type="submit"
+          className="bg-white text-purple-600 px-4 py-2 rounded-full font-semibold 
+          hover:bg-purple-200 transition shadow"
+        >
+          Add +
+        </button>
+      </form>
+
+      {/* Task List */}
+      <div className="overflow-y-auto pr-1 h-full">
+        {taskList.length === 0 ? (
+          <p className="text-white/80 text-center mt-10">
+            No tasks yet. Add one!
+          </p>
+        ) : (
+          taskList.map((item) => (
+            <TodoItems
+              key={item.id}
+              text={item.text}
+              id={item.id}
+              isCompleted={item.isCompleted}
+              deleteTodo={deleteTodo}
+              toggleTodo={toggleTodo}
+            />
+          ))
+        )}
       </div>
-      {/*Task list section*/}
-      {taskList.map((item, index) => {
-        return (
-          <TodoItems
-            key={index}
-            text={item.text}
-            id={item.id}
-            isCompleted={item.isCompleted}
-            deleteTodo={deleteTodo}
-            toggleTodo={toggleTodo}
-          />
-        );
-      })}
     </section>
   );
 };
